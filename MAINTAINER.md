@@ -17,8 +17,18 @@ Default export location: `~/.agent-sessions/exports/` (created by hooks). Keep t
 1. `python3 -m unittest discover -s tests -q`
 2. `python3 scripts/check_public_surface.py`
 3. `git status` — no accidental `exports/` or jsonl
-4. Bump `pyproject.toml` and `agent_sessions/__init__.py` `__version__` together
-5. Push only after step 2 passes
+4. Bump `agent_sessions/_version.py` only (`pyproject.toml` reads it dynamically)
+5. Tag **`v0.4.x` only** — never `v4.0.x` (generation v4 ≠ semver 4)
+6. Push only after step 2 passes
+
+## Personal machine (hooks)
+
+```bash
+python3 -m pip install --user -e . --break-system-packages
+agent-sessions install cursor
+agent-sessions install codex
+agent-sessions doctor -d ~/.agent-sessions/exports --agent cursor --skip-sources
+```
 
 ## What to work on
 

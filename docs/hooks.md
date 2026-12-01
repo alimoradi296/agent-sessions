@@ -4,14 +4,20 @@ Automatic exports write to **`~/.agent-sessions/exports/`** (override with `-o` 
 
 ## Install (recommended)
 
-From a venv or after `pip install -e .`:
+Stable layout on one machine:
 
 ```bash
-agent-sessions install cursor
-agent-sessions install codex
+cd /path/to/agent-sessions
+python3 -m pip install --user -e . --break-system-packages   # Arch / PEP 668
+agent-sessions --version
+
+agent-sessions install cursor -o ~/.agent-sessions/exports
+agent-sessions install codex  -o ~/.agent-sessions/exports
 # optional if you use Claude Code:
-agent-sessions install claude
+agent-sessions install claude -o ~/.agent-sessions/exports
 ```
+
+A project `.venv` also works; re-run `install` after recreating the venv.
 
 Launchers import `agent_sessions` from the **same Python** that ran `install`. They do not depend on a git checkout path.
 

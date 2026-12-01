@@ -15,7 +15,7 @@
   <a href="docs/privacy.md"><img src="https://img.shields.io/badge/privacy-local--first-c4b59a" alt="Local-first privacy" /></a>
 </p>
 
-Formerly `claude-session-exporter`. Package version **0.4.2** — generation v4 on semver **0.4.x** (`agent_sessions._version`), not 4.0.0.
+Formerly `claude-session-exporter`. Package version **0.4.3** — generation v4 on semver **0.4.x** only (`agent_sessions._version`).
 
 **Stability:** `export`, `bulk`, `install`, `hook`, `search`, `index`, `stats`, `doctor`, and `reconcile` are the supported archive surface. `family`, `topic`, `handoff`, `restore`, `distill`, and related commands are optional/experimental for local workflows.
 
