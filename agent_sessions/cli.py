@@ -28,13 +28,12 @@ import argparse
 import contextlib
 import io
 import json
-import math
 import sys
-from datetime import date
 from pathlib import Path
 from typing import Optional
 
 from agent_sessions import __version__
+from agent_sessions.cli_args import iso_date, lock_timeout, non_negative_int, positive_int
 from agent_sessions.analysis.distiller import Distiller, DistilledSession
 from agent_sessions.analysis.context import DEFAULT_MAX_CHARS, build_context
 from agent_sessions.analysis.handoff import build_handoff
@@ -976,46 +975,6 @@ def cmd_install(args: argparse.Namespace) -> None:
 
 
 # ── Main ────────────────────────────────────────────────────────────────────
-
-def iso_date(value: str) -> str:
-    try:
-        parsed = date.fromisoformat(value)
-        if parsed.isoformat() != value:
-            raise ValueError
-        return value
-    except ValueError:
-        raise argparse.ArgumentTypeError("Use a date in YYYY-MM-DD format")
-
-
-def positive_int(value: str) -> int:
-    try:
-        result = int(value)
-        if result < 1:
-            raise ValueError
-        return result
-    except ValueError:
-        raise argparse.ArgumentTypeError("Use a positive integer")
-
-
-def non_negative_int(value: str) -> int:
-    try:
-        result = int(value)
-        if result < 0:
-            raise ValueError
-        return result
-    except ValueError:
-        raise argparse.ArgumentTypeError("Use a non-negative integer")
-
-
-def lock_timeout(value: str) -> float:
-    try:
-        result = float(value)
-        if not math.isfinite(result) or result < 0:
-            raise ValueError
-        return result
-    except ValueError:
-        raise argparse.ArgumentTypeError("Use a finite, nonnegative number of seconds")
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(

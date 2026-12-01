@@ -2,6 +2,12 @@
 
 All notable releases of **agent-sessions** (formerly claude-session-exporter).
 
+## [0.3.4] - 2026-12-01
+
+### Changed
+
+- Extract argparse helpers to `agent_sessions.cli_args`.
+
 ## [0.3.3] - 2026-12-01
 
 ### Added
