@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "agent-sessions"
 dynamic = ["version"]
-description = "Local-first CLI that exports Claude Code, Codex, and Cursor sessions, then builds cited family digests and auditable handoffs without uploading your transcripts."
+description = "Generation v4: local-first CLI to export Claude Code, Codex, and Cursor sessions to private Markdown and sessions.json, with offline search and optional handoffs."
 keywords = [
   "claude-code",
   "codex",

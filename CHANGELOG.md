@@ -2,6 +2,13 @@
 
 All notable releases of **agent-sessions** (formerly claude-session-exporter).
 
+## [4.0.0] - 2026-12-01
+
+### Version 4 release
+
+- Semver **4.0.0** matches **generation v4** (same supported CLI as 0.4.0).
+- Version remains single-sourced in `agent_sessions/_version.py`.
+
 ## [0.4.0] - 2026-12-01
 
 ### Generation v4
