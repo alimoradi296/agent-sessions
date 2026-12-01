@@ -7,7 +7,7 @@ You use Claude Code, Codex, and Cursor on real projects. This repo is the **priv
 | Safe in Git | Never commit |
 |-------------|----------------|
 | Source code, tests, synthetic `examples/` | `*.jsonl` from real agents (except named synthetic samples) |
-| `docs/`, `research/` with synthetic IDs | `exports/`, `demo-output/`, `SESSION_INDEX.md`, `sessions.json` |
+| `docs/` with synthetic IDs | `exports/`, `demo-output/`, `SESSION_INDEX.md`, `sessions.json` |
 | Hero assets, workflow SVG | `.agent-sessions/`, handoff bundles, doctor/reconcile reports with paths |
 
 Default export location: `~/.agent-sessions/exports/` (created by hooks). Keep that path **outside** repositories you push.
@@ -23,8 +23,6 @@ Default export location: `~/.agent-sessions/exports/` (created by hooks). Keep t
 ## What to work on
 
 Follow [roadmap.md](roadmap.md) P0 first. Add CLI surface only when **you** used the feature twice in a week.
-
-Park new ideas in `research/screens/` with a **closed** default unless you have a repro on private exports.
 
 ## Optional local git hook
 

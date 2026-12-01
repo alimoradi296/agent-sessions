@@ -15,7 +15,7 @@
   <a href="docs/privacy.md"><img src="https://img.shields.io/badge/privacy-local--first-c4b59a" alt="Local-first privacy" /></a>
 </p>
 
-Formerly `claude-session-exporter`. Package version **0.3.1** (see `pyproject.toml`).
+Formerly `claude-session-exporter`. Package version **0.3.2** (see `pyproject.toml`).
 
 **Stability:** `export`, `bulk`, `install`, `hook`, `search`, `index`, `stats`, `doctor`, and `reconcile` are the supported archive surface. `family`, `topic`, `handoff`, `restore`, `distill`, and related commands are optional/experimental for local workflows.
 
@@ -99,7 +99,6 @@ Optional analysis (family, handoff, distill, …) lives under `agent_sessions/an
 | [docs/reconciliation.md](docs/reconciliation.md) | Scheduled reconcile |
 | [MAINTAINER.md](MAINTAINER.md) | Solo maintainer playbook |
 | [roadmap.md](roadmap.md) | What we work on next |
-| [research/](research/) | Closed product screens and evaluations (not user docs) |
 
 ## Project layout
 
@@ -108,9 +107,8 @@ agent_sessions/   Package + CLI
   parsers/        claude, codex, cursor
   renderers/      markdown, indexes
   analysis/       Family, handoff, search cache, restore, …
-docs/             Operator guides (safe to read on GitHub)
-research/         Product research archive (screens, probes)
-examples/         Synthetic demos; evaluate_* scripts support tests
+docs/             Operator guides
+examples/         demo.py, family_digest_demo.py, continuity_demo.py
 scripts/          check_public_surface.py
 tests/            unittest suite (synthetic data only)
 ```

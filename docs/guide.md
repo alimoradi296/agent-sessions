@@ -175,7 +175,7 @@ The default dialogue view excludes tool payloads, code blocks, instruction block
 Use `--view evidence` for raw rendered messages, including code, tracebacks, tool payloads, and phase-tagged text.
 Evidence hits use message numbers and exact source character offsets rather than cleaned handoff section numbers.
 They remain unverified source material and cannot establish that a supplied command was executed.
-See [evidence search and its comparison](../research/evaluations/evidence-search.md) for citations and limits.
+Evidence hits use raw messages (code, tool output, tracebacks). They do not prove commands ran. See `agent_sessions.analysis.search` for ranking and view rules.
 Titles alone do not supply passage matches.
 
 The default query requires all words in a passage, in any order.

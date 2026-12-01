@@ -1,6 +1,6 @@
 # Documentation index
 
-Operator guides for **agent-sessions**. For product research and closed feature screens, see [../research/README.md](../research/README.md).
+Operator guides for **agent-sessions**.
 
 ## Start here
 

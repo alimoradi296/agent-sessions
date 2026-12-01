@@ -2,6 +2,16 @@
 
 All notable releases of **agent-sessions** (formerly claude-session-exporter).
 
+## [0.3.2] - 2026-12-01
+
+### Removed
+
+- Entire `research/` tree (product screens and evaluation write-ups).
+- Research-only `examples/evaluate_*`, `probe_*`, patches, and Node probe assets.
+- 19 unittest modules that only exercised those probes.
+
+Kept: core package, operator `docs/`, three synthetic demos (`demo.py`, `family_digest_demo.py`, `continuity_demo.py`), and regression tests for export, search, hooks, family, handoff, restore, and related CLI paths.
+
 ## [0.3.1] - 2026-12-01
 
 ### Fixed / clarified (generation v3)
@@ -33,4 +43,5 @@ No intentional CLI behavior changes beyond `--version`.
 
 - **v2 / v1:** shell-based Claude-only exporters (retained in Git history).
 
+[0.3.2]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.0...v0.3.1

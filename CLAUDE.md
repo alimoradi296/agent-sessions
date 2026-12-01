@@ -4,7 +4,7 @@
 
 A local AI agent session exporter. Parses JSONL transcripts from Claude Code, Codex, and Cursor into deduplicated, searchable Markdown with a shared index. Optional analysis (family, handoff, restore) reads private exports only.
 
-**Docs:** operator guides in `docs/`; product research screens in `research/` (not user-facing). Run `python3 scripts/check_public_surface.py` before push.
+**Docs:** operator guides in `docs/`. Run `python3 scripts/check_public_surface.py` before push.
 
 ## Structure
 
@@ -38,8 +38,8 @@ agent_sessions/
     handoff.py        — structured claim groups with evidence excerpts
     relations.py      — explicit quoted relationship candidates and source references
     transcript.py     — conversation prose filtering
-docs/               — privacy, guide, family, handoff (public operator docs)
-research/           — closed product screens and evaluation write-ups
+docs/               — privacy, guide, family, handoff (operator docs)
+examples/           — demo.py, family_digest_demo.py, continuity_demo.py only
 ```
 
 ## Key Design Decisions (Do Not Revert)
