@@ -15,7 +15,7 @@
   <a href="docs/privacy.md"><img src="https://img.shields.io/badge/privacy-local--first-c4b59a" alt="Local-first privacy" /></a>
 </p>
 
-Formerly `claude-session-exporter`. Package version **0.3.2** (see `pyproject.toml`).
+Formerly `claude-session-exporter`. Package version **0.3.3** (`agent_sessions._version`).
 
 **Stability:** `export`, `bulk`, `install`, `hook`, `search`, `index`, `stats`, `doctor`, and `reconcile` are the supported archive surface. `family`, `topic`, `handoff`, `restore`, `distill`, and related commands are optional/experimental for local workflows.
 
@@ -95,6 +95,7 @@ Optional analysis (family, handoff, distill, …) lives under `agent_sessions/an
 | [docs/workspace.md](docs/workspace.md) | Saved topics and `resume` |
 | [docs/continuity.md](docs/continuity.md) | Handoff gates and audits |
 | [docs/handoff.md](docs/handoff.md) | Evidence rules |
+| [docs/EXPERIMENTAL.md](docs/EXPERIMENTAL.md) | Optional / heuristic commands |
 | [docs/captured-file-restoration.md](docs/captured-file-restoration.md) | `restore` |
 | [docs/reconciliation.md](docs/reconciliation.md) | Scheduled reconcile |
 | [MAINTAINER.md](MAINTAINER.md) | Solo maintainer playbook |

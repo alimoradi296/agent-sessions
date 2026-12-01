@@ -2,6 +2,14 @@
 
 All notable releases of **agent-sessions** (formerly claude-session-exporter).
 
+## [0.3.3] - 2026-12-01
+
+### Added
+
+- `agent_sessions._version` as the single version source (`pyproject` dynamic version).
+- GitHub Actions CI (Python 3.10/3.12): public-surface check + unittest.
+- `scripts/release_check.sh` and [docs/EXPERIMENTAL.md](docs/EXPERIMENTAL.md).
+
 ## [0.3.2] - 2026-12-01
 
 ### Removed
@@ -43,5 +51,6 @@ No intentional CLI behavior changes beyond `--version`.
 
 - **v2 / v1:** shell-based Claude-only exporters (retained in Git history).
 
+[0.3.3]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.0...v0.3.1

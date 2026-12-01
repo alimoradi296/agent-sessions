@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-sessions"
-version = "0.3.2"
+dynamic = ["version"]
 description = "Local-first CLI that exports Claude Code, Codex, and Cursor sessions, then builds cited family digests and auditable handoffs without uploading your transcripts."
 keywords = [
   "claude-code",
@@ -31,6 +31,9 @@ Roadmap = "https://github.com/alimoradi296/agent-sessions/blob/main/roadmap.md"
 
 [project.scripts]
 agent-sessions = "agent_sessions.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "agent_sessions._version.__version__"}
 
 [tool.setuptools.packages.find]
 include = ["agent_sessions*"]
