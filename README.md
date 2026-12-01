@@ -96,6 +96,7 @@ Optional analysis (family, handoff, distill, …) lives under `agent_sessions/an
 | [docs/continuity.md](docs/continuity.md) | Handoff gates and audits |
 | [docs/handoff.md](docs/handoff.md) | Evidence rules |
 | [docs/EXPERIMENTAL.md](docs/EXPERIMENTAL.md) | Optional / heuristic commands |
+| [docs/V4.md](docs/V4.md) · [docs/VERSIONING.md](docs/VERSIONING.md) | Generation v4 and semver |
 | [docs/captured-file-restoration.md](docs/captured-file-restoration.md) | `restore` |
 | [docs/reconciliation.md](docs/reconciliation.md) | Scheduled reconcile |
 | [MAINTAINER.md](MAINTAINER.md) | Solo maintainer playbook |
