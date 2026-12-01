@@ -5,7 +5,8 @@ Operator guides for **agent-sessions**.
 ## Start here
 
 1. [privacy.md](privacy.md) — local-only contract and push safety  
-2. [guide.md](guide.md) — full CLI reference (export, search, handoff, …)  
+2. [V4.md](V4.md) — what “generation v4” means  
+3. [guide.md](guide.md) — full CLI reference (export, search, handoff, …)  
 
 ## Workflows
 

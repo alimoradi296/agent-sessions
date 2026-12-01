@@ -2,6 +2,13 @@
 
 All notable releases of **agent-sessions** (formerly claude-session-exporter).
 
+## [0.4.0] - 2026-12-01
+
+### Generation v4
+
+- Drop large README hero image; document v4 scope in [docs/V4.md](docs/V4.md).
+- Stable **archive core** contract (see README stability line).
+
 ## [0.3.5] - 2026-12-01
 
 ### Changed
@@ -63,6 +70,7 @@ No intentional CLI behavior changes beyond `--version`.
 
 - **v2 / v1:** shell-based Claude-only exporters (retained in Git history).
 
+[0.4.0]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.5...v0.4.0
 [0.3.5]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.2...v0.3.3

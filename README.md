@@ -1,12 +1,12 @@
 # agent-sessions
 
 <p align="center">
-  <img src="docs/assets/hero.jpg" alt="agent-sessions: local session export for Claude Code, Codex, and Cursor" width="720" />
+  <strong>Local transcript archive for Claude Code, Codex, and Cursor (generation v4).</strong><br/>
+  Stdlib-only Python. Export to private Markdown + <code>sessions.json</code>, search offline, optional family/handoff workflows.
 </p>
 
 <p align="center">
-  <strong>Local transcript archive for Claude Code, Codex, and Cursor.</strong><br/>
-  Stdlib-only Python. Export to private Markdown + <code>sessions.json</code>, search offline, optional family/handoff workflows.
+  <img src="docs/assets/workflow.svg" alt="Export, search, optional family handoff" width="560" />
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
   <a href="docs/privacy.md"><img src="https://img.shields.io/badge/privacy-local--first-c4b59a" alt="Local-first privacy" /></a>
 </p>
 
-Formerly `claude-session-exporter`. Package version **0.3.5** (`agent_sessions._version`).
+Formerly `claude-session-exporter`. Package version **0.4.0** — stable archive generation v4 (`agent_sessions._version`).
 
 **Stability:** `export`, `bulk`, `install`, `hook`, `search`, `index`, `stats`, `doctor`, and `reconcile` are the supported archive surface. `family`, `topic`, `handoff`, `restore`, `distill`, and related commands are optional/experimental for local workflows.
 

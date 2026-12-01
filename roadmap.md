@@ -1,6 +1,6 @@
 # Roadmap
 
-Package version: **0.3.2** (`pyproject.toml`). Scope: local multi-agent **export archive**, offline search, optional continuation tooling.
+Package version: **0.4.0** (`agent_sessions._version`). Generation v4 — local multi-agent export archive.
 
 ## Priorities
 
