@@ -1,0 +1,36 @@
+# Changelog
+
+All notable releases of **agent-sessions** (formerly claude-session-exporter).
+
+## [0.3.1] - 2026-12-01
+
+### Fixed / clarified (generation v3)
+
+- Slim README focused on solo-dev archive workflow; full CLI reference in [docs/guide.md](docs/guide.md).
+- Moved product research and evaluation write-ups to [research/](research/); operator docs stay in [docs/](docs/README.md).
+- Replaced megatable [roadmap.md](roadmap.md) with maintainable priorities; archive at [research/roadmap-archive.md](research/roadmap-archive.md).
+- Added [MAINTAINER.md](MAINTAINER.md) (private data, release checklist).
+- Aligned `agent_sessions.__version__` with `pyproject.toml`.
+- `agent-sessions --version` reports the installed package version.
+- Stricter `scripts/check_public_surface.py` (home export paths and credential-shaped literals).
+
+No intentional CLI behavior changes beyond `--version`.
+
+## [0.3.0] - 2026-10
+
+- Public README/privacy contract and family continuation workflow (`family` bundles, profiles, audits).
+- Cited handoffs, topic workspace, claims extraction, restore, doctor, reconcile, multi-agent hooks.
+
+## [0.2.x]
+
+- Knowledge layer: distill, link, Obsidian, reports, context packs, structured handoffs.
+
+## [0.1 / v3 rewrite] - 2026-08
+
+- Universal Python package: Claude, Codex, and Cursor parsers; shared renderers; pip-installable CLI.
+
+## Earlier
+
+- **v2 / v1:** shell-based Claude-only exporters (retained in Git history).
+
+[0.3.1]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.0...v0.3.1

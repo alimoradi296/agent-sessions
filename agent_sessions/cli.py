@@ -34,6 +34,7 @@ from datetime import date
 from pathlib import Path
 from typing import Optional
 
+from agent_sessions import __version__
 from agent_sessions.analysis.distiller import Distiller, DistilledSession
 from agent_sessions.analysis.context import DEFAULT_MAX_CHARS, build_context
 from agent_sessions.analysis.handoff import build_handoff
@@ -1020,6 +1021,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         prog="agent-sessions",
         description="Universal AI agent session exporter",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
     )
     sub = parser.add_subparsers(dest="command")
 

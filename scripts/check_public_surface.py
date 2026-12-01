@@ -34,6 +34,15 @@ HOME_EXPORT_HINT = re.compile(
     r"(?:/Users/[^/\s]+|/home/[^/\s]+)/\.agent-sessions/",
 )
 
+# Literal credential-shaped strings should not appear in tracked files.
+SECRET_HINTS = (
+    re.compile(r"ghp_[A-Za-z0-9]{20,}"),
+    re.compile(r"gho_[A-Za-z0-9]{20,}"),
+    re.compile(r"sk-ant-api[a-zA-Z0-9\-_]{20,}"),
+    re.compile(r"AKIA[0-9A-Z]{16}"),
+    re.compile(r"xox[baprs]-[A-Za-z0-9\-]{20,}"),
+)
+
 ALLOWED_SUFFIXES_FOR_CONTENT = {
     ".md",
     ".py",
@@ -84,6 +93,10 @@ def main() -> int:
             continue
         if HOME_EXPORT_HINT.search(text):
             problems.append(f"home export path in tracked file: {rel}")
+        for hint in SECRET_HINTS:
+            if hint.search(text):
+                problems.append(f"possible secret in tracked file: {rel}")
+                break
 
     if problems:
         print("Public surface check failed:", file=sys.stderr)

@@ -1,5 +1,6 @@
-include README.md LICENSE roadmap.md pyproject.toml
+include README.md LICENSE CHANGELOG.md roadmap.md MAINTAINER.md pyproject.toml
 recursive-include docs *.md
+recursive-include research *.md
 recursive-include docs/assets *.jpg *.svg *.png *.webp
 recursive-include examples *.py *.mjs *.cjs *.json
 recursive-include examples/patches *.patch *.md
