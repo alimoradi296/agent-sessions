@@ -206,6 +206,29 @@ class ReconcileTests(unittest.TestCase):
                 self.assertEqual(report['sources'][-1]['error_type'], 'SessionIdCollision')
         self.assertIn('**Agent:** codex', (self.out / f'{SID}.md').read_text())
 
+    def test_cursor_duplicate_project_slugs_pick_newest_source(self):
+        sid = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+        older = self.home / '.cursor/projects/backend/agent-transcripts' / sid / f'{sid}.jsonl'
+        newer = self.home / '.cursor/projects/frontend/agent-transcripts' / sid / f'{sid}.jsonl'
+        for path in (older, newer):
+            path.parent.mkdir(parents=True)
+        self.write(older, [dict(role='user', message=dict(content='Stale project copy.'))])
+        self.write(newer, [dict(role='user', message=dict(content='Canonical newer copy.'))])
+        import os
+        os.utime(older, ns=(1_000_000, 1_000_000))
+        os.utime(newer, ns=(9_000_000_000, 9_000_000_000))
+        report = reconcile(self.out, ['cursor'])
+        row = next(r for r in report['sources'] if r.get('session_id') == sid)
+        self.assertEqual(report['counts']['exported'], 1)
+        self.assertEqual(row['duplicate_source_count'], 2)
+        self.assertEqual(row['chosen_source'], str(newer))
+        self.assertEqual(len(row['source_paths']), 2)
+        text = (self.out / f'{sid}.md').read_text()
+        self.assertIn('Canonical newer copy.', text)
+        index = json.loads((self.out / 'sessions.json').read_text())
+        entry = next(s for s in index['sessions'] if s['id'] == sid)
+        self.assertEqual(len(entry['source_paths']), 2)
+
     def test_cursor_and_claude_use_shared_reconciliation(self):
         cursor = self.home / '.cursor/projects/example/agent-transcripts' / SID / f'{SID}.jsonl'
         cursor.parent.mkdir(parents=True)

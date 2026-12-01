@@ -2,6 +2,18 @@
 
 All notable releases of **agent-sessions** (formerly claude-session-exporter).
 
+## [0.4.4] - 2026-12-01
+
+### Fixed
+
+- Cursor reconcile: same session ID under multiple project slugs picks the newest JSONL instead of failing.
+- Doctor `--skip-sources` skips per-transcript header reads (faster on large archives).
+
+### Changed
+
+- `stats` documents Codex cumulative token snapshots and prints summed `cache_read` when present.
+- [roadmap.md](roadmap.md) frozen scope list for generation v4.
+
 ## [0.4.3] - 2026-12-01
 
 ### Changed
@@ -102,6 +114,7 @@ No intentional CLI behavior changes beyond `--version`.
 
 - **v2 / v1:** shell-based Claude-only exporters (retained in Git history).
 
+[0.4.4]: https://github.com/alimoradi296/agent-sessions/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/alimoradi296/agent-sessions/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/alimoradi296/agent-sessions/compare/v0.4.0...v0.4.2
 [0.4.0]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.5...v0.4.0

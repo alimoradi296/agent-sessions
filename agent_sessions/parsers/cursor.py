@@ -45,6 +45,15 @@ class CursorParser:
         return None
 
     @classmethod
+    def pick_canonical_source(cls, paths: list[Path]) -> Path:
+        """When the same session ID appears under multiple project slugs, prefer the newest file."""
+        if not paths:
+            raise ValueError("No Cursor source paths")
+        if len(paths) == 1:
+            return paths[0]
+        return max(paths, key=lambda p: p.stat().st_mtime_ns)
+
+    @classmethod
     def list_sessions(cls, project_slug: Optional[str] = None) -> list[Path]:
         base = cls.find_sessions_dir()
         if not base.exists():

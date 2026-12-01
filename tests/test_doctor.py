@@ -67,6 +67,13 @@ class DoctorTests(unittest.TestCase):
         self.assertIn('source_scan_skipped', self.codes(report))
         self.assertEqual(report['counts'].get('source_sessions', 0), 0)
 
+    def test_skip_sources_skips_transcript_header_checks(self):
+        path = self.out / f'{SID}.md'
+        path.write_text(path.read_text().replace('**Agent:** codex', '**Agent:** cursor'))
+        report = Doctor(self.out, agents=['codex'], skip_source_scan=True).run()
+        self.assertNotIn('transcript_metadata', self.codes(report))
+        self.assertEqual(report['exit_code'], 0)
+
     def test_consistent_archive_passes_without_writes_or_hook_execution(self):
         sentinel = self.home / 'must-not-exist'
         script = self.home / 'hook example.sh'

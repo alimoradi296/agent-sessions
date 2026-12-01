@@ -1,29 +1,28 @@
-# Roadmap
+# Roadmap (generation v4)
 
-Package version: **0.4.2** (`agent_sessions._version`). Generation v4 — semver **0.4.x** only.
+Package version: **0.4.4** (`agent_sessions._version`). Semver stays on **0.4.x** for generation v4. See [docs/VERSIONING.md](docs/VERSIONING.md).
 
-## Priorities
+## In scope
 
-### P0 — Trust the archive
+- **Parsers** — Claude Code, Codex, Cursor JSONL → canonical `Session`
+- **Export** — `export`, `bulk`, hooks, atomic indexes (`{id}.md`, `SESSION_INDEX.md`, `sessions.json`)
+- **Reconcile** — backfill and refresh from native sources; Codex multi-file merge; Cursor duplicate-ID resolution
+- **Doctor** — read-only archive and hook diagnostics; `--skip-sources` for large archives
+- **Search** — index cache, FTS, evidence view
+- **Safety** — `scripts/check_public_surface.py` before push; no private paths in git
 
-- Parser parity as Claude Code, Codex, and Cursor JSONL changes.
-- Hooks (pinned launchers, JSON stdout, coexistence with other hooks).
-- `doctor`, `reconcile`, locks, atomic index replacement.
-- `python3 scripts/check_public_surface.py` before every push.
+## Optional (use when needed)
 
-### P1 — Use when you need them
+- `family`, `topic`, `resume`, `handoff`, distillation, Obsidian, weekly reports
+- CLI modularization refactors (behavior unchanged)
 
-- Search cache (`index`, FTS5, `--view evidence`).
-- `family` on real fork/spawn exports.
-- `topic` / `resume` / `handoff` only when you use them weekly.
+## Out of scope (do not grow the repo)
 
-### P2 — Out of scope for this repo
+- Product research notebooks, evaluation probes, benchmark harnesses in-tree
+- Cloud upload, team analytics, trace UIs, policy auditors
+- New experimental CLI commands without a stated archive use case
 
-- Product research notebooks, competitor surveys, evaluate-only probes.
-- Cloud upload, team analytics, trace viewers, policy auditors.
+## Next maintainers
 
-## Backlog
-
-- Keep `README.md` and `docs/guide.md` aligned with CLI changes.
-- Add parser regression fixtures when a real export shape breaks.
-- Optional: split `cli.py` into command modules (refactor only).
+- Parser regression fixtures when a real export shape breaks
+- Keep `README.md` and `docs/guide.md` aligned with CLI changes

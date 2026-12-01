@@ -31,7 +31,7 @@ Re-run the same `install` commands. Codex may require `/hooks` review after conf
 agent-sessions doctor -d ~/.agent-sessions/exports --agent cursor --skip-sources
 ```
 
-`--skip-sources` skips scanning every native JSONL file (fast on large archives). Omit it for a full source-vs-export audit.
+`--skip-sources` skips native JSONL scans and per-transcript header reads (fast on large archives). Omit it for a full source-vs-export audit.
 
 ## Claude migration
 

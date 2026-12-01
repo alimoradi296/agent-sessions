@@ -130,10 +130,12 @@ For an optional hourly schedule, see [the scheduling guide](reconciliation.md).
 ```bash
 agent-sessions doctor -d /path/to/private-exports/
 agent-sessions doctor --agent codex -d /path/to/private-exports/
+agent-sessions doctor -d /path/to/private-exports/ --skip-sources
 agent-sessions doctor --json -d /path/to/private-exports/ > /tmp/doctor-report.json
 ```
 
 `doctor` reads sources, transcripts, indexes, and hook configuration. It does not repair files, create export directories, or run hooks.
+`--skip-sources` skips native JSONL scans and per-transcript header validation. Use it for quick index and hook checks on large archives.
 Without `-d`, it inspects `~/.agent-sessions/exports/` without creating that directory.
 
 The checks cover:
@@ -255,6 +257,12 @@ Total duration: 47.2h
   codex:  31 sessions, 3,100,000 tokens, 11.4h
   cursor: 13 sessions, 0 tokens, 3.7h
 ```
+
+Codex numbers come from each thread's **last** `total_token_usage` snapshot in the export (`tokens.total` = input + output).
+The parser does not sum every `token_count` event. Archive totals add those per-thread snapshots across exported sessions.
+Long-lived Codex threads can report very large cumulative input and `cache_read` values from Codex itself.
+`duration_seconds` is wall time from the first parsed event to the last, not active typing time.
+Cursor exports report zero tokens because native JSONL does not include usage.
 
 ## Output Format
 

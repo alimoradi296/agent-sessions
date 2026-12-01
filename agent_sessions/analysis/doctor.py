@@ -10,6 +10,7 @@ from pathlib import Path
 
 from agent_sessions.parsers import PARSERS
 from agent_sessions.parsers.codex import CodexParser
+from agent_sessions.parsers.cursor import CursorParser
 
 READ_ERRORS = (OSError, UnicodeError)
 UNREADABLE = object()
@@ -101,6 +102,11 @@ class Doctor:
                     self.add('error', 'index_file_reference', 'Index filename differs from the canonical session filename.',
                              agent=agent, session_id=sid)
                 path = self.directory / expected
+                if self.skip_source_scan:
+                    if not path.is_file():
+                        self.add('error', 'transcript_unreadable', 'Indexed Markdown transcript is missing.',
+                                 agent=agent, session_id=sid, path=str(path))
+                    continue
                 try:
                     text = path.read_text(encoding='utf-8')
                 except READ_ERRORS as error:
@@ -170,8 +176,10 @@ class Doctor:
         for group in groups.values():
             try:
                 diagnostics = {}
+                source = (CursorParser.pick_canonical_source(group) if agent == 'cursor'
+                          else group[0])
                 session = (CodexParser.parse_many(group, diagnostics=diagnostics) if agent == 'codex'
-                           else parser.parse(group[0], diagnostics=diagnostics))
+                           else parser.parse(source, diagnostics=diagnostics))
                 for source_path, counts in diagnostics.items():
                     for key, value in counts.items():
                         self.counts['source_' + key] += value

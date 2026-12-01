@@ -8,6 +8,7 @@ import json
 
 from agent_sessions.parsers import PARSERS
 from agent_sessions.parsers.codex import CodexParser
+from agent_sessions.parsers.cursor import CursorParser
 from agent_sessions.renderers.index import IndexRenderer
 from agent_sessions.renderers.json_index import JsonIndexRenderer
 from agent_sessions.renderers.markdown import MarkdownRenderer
@@ -67,11 +68,21 @@ def reconcile(directory: Path, agents: list[str] | None = None, *, dry_run: bool
                 row = dict(agent=agent, session_id=sid, source_paths=[str(p) for p in group])
                 report['sources'].append(row)
                 try:
-                    if agent != 'codex' and len(group) != 1:
+                    if agent == 'cursor' and len(group) > 1:
+                        chosen = CursorParser.pick_canonical_source(group)
+                        row['chosen_source'] = str(chosen)
+                        row['duplicate_source_count'] = len(group)
+                        parse_paths = [chosen]
+                    elif agent != 'codex' and len(group) != 1:
                         raise ValueError('Ambiguous session ID across source files')
-                    before = _signature(group)
-                    session = CodexParser.parse_many(group) if agent == 'codex' else parser.parse(group[0])
-                    if before != _signature(group):
+                    else:
+                        parse_paths = group
+                    before = _signature(parse_paths)
+                    session = (CodexParser.parse_many(group) if agent == 'codex'
+                               else parser.parse(parse_paths[0]))
+                    if agent == 'cursor' and len(group) > 1 and session is not None:
+                        session.source_paths = [str(p) for p in sorted(group)]
+                    if before != _signature(parse_paths):
                         row.update(status='error', error_type='SourceChangedDuringRead')
                         continue
                     if session is None:

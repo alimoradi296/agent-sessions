@@ -344,6 +344,18 @@ def cmd_stats(args: argparse.Namespace) -> None:
         agent_tokens = sum(s.get("tokens", {}).get("total", 0) for s in agent_sessions)
         agent_dur = sum(s.get("duration_seconds", 0) or 0 for s in agent_sessions)
         print(f"  {agent}: {len(agent_sessions)} sessions, {agent_tokens:,} tokens, {agent_dur/3600:.1f}h")
+        if agent == "codex" and agent_sessions:
+            cache = sum(s.get("tokens", {}).get("cache_read", 0) for s in agent_sessions)
+            if cache:
+                print(f"    Codex cache_read (cumulative per thread, summed): {cache:,}")
+
+    if by_agent.get("codex"):
+        print()
+        print(
+            "Codex: each session stores the last total_token_usage snapshot for that thread "
+            "(input+output in tokens.total). stats sums exported threads; it does not add "
+            "per-turn token_count events. Duration is wall time from first to last parsed event."
+        )
 
 
 def load_sessions_index(directory: Path) -> dict[str, dict]:
