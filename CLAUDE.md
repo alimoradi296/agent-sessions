@@ -13,7 +13,9 @@ agent_sessions/
   __init__.py         — package root, exports public API
   __main__.py         — `python3 -m agent_sessions` entry
   models.py           — Session, Message, TokenUsage, ToolCall dataclasses
-  cli.py              — CLI commands and hook entry point
+  cli.py              — CLI command handlers and main()
+  cli_build.py        — argparse tree (build_parser)
+  cli_args.py         — argparse type converters
   hook_setup.py       — Codex/Cursor user-level configuration and pinned launchers
   reconcile.py        — source comparison, selective export, private reconciliation reports
   storage.py          — directory locks and atomic file replacement
