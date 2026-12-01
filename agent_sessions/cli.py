@@ -70,7 +70,7 @@ from agent_sessions.workspace import (
     topic_history_directory,
 )
 from agent_sessions.models import Session
-from agent_sessions.hook_setup import install_hooks
+from agent_sessions.hook_setup import install_claude_hooks, install_hooks
 from agent_sessions.parsers import PARSERS
 from agent_sessions.parsers.codex import CodexParser
 from agent_sessions.renderers.index import IndexRenderer
@@ -929,60 +929,18 @@ def cmd_restore(args: argparse.Namespace) -> None:
 
 # ── Install command ─────────────────────────────────────────────────────────
 
-def _claude_hook_script(output: Path) -> str:
-    python = shlex.quote(str(Path(sys.executable).resolve()))
-    out = shlex.quote(str(output.expanduser().resolve()))
-    return (
-        "#!/usr/bin/env bash\n"
-        "# Managed by agent-sessions. Same private export directory as Cursor/Codex.\n"
-        "set -euo pipefail\n"
-        f"cat | {python} -m agent_sessions hook --agent claude --output {out}\n"
-    )
-
-
 def cmd_install(args: argparse.Namespace) -> None:
     agent = args.agent
-    default_out = Path.home() / ".agent-sessions" / "exports"
 
     if agent == "claude":
-        if getattr(args, "dry_run", False):
-            raise StorageError("Dry-run currently applies to Codex and Cursor only.")
-        output = Path(args.output).expanduser().resolve() if getattr(args, "output", None) else default_out
-        scripts_dir = Path.home() / ".claude" / "scripts"
-        scripts_dir.mkdir(parents=True, exist_ok=True)
-        hook_path = scripts_dir / "export-session.sh"
-        hook_text = _claude_hook_script(output)
-        hook_path.write_text(hook_text)
-        hook_path.chmod(0o755)
-
-        settings_path = Path.home() / ".claude" / "settings.json"
-        hook_entry = {
-            "type": "command",
-            "command": f"bash {hook_path}",
-            "timeout": 15,
-            "statusMessage": "Exporting session transcript...",
-        }
-
-        if settings_path.exists():
-            settings = json.loads(settings_path.read_text())
-        else:
-            settings = {}
-
-        hooks = settings.setdefault("hooks", {})
-        stop_hooks = hooks.setdefault("Stop", [])
-
-        already = any(
-            h.get("command", "").endswith("export-session.sh")
-            for group in stop_hooks
-            for h in group.get("hooks", [])
-        )
-        if not already:
-            stop_hooks.append({"hooks": [hook_entry]})
-            settings_path.write_text(json.dumps(settings, indent=2) + "\n")
-            print(f"Hook installed: {hook_path}")
-            print(f"Settings updated: {settings_path}")
-        else:
-            print("Hook already installed.")
+        output = Path(args.output) if getattr(args, "output", None) else None
+        result = install_claude_hooks(output=output, dry_run=getattr(args, "dry_run", False))
+        action = ("Would update" if result["dry_run"] else "Updated") if result["changed"] else "Already current"
+        print(f"{action}: {result['config_path']}")
+        print(f"Launcher: {result['script_path']}")
+        print(f"Private exports: {result['output']}")
+        for backup in result["backups"]:
+            print(f"Backup: {backup}")
 
     elif agent in ("cursor", "codex"):
         output = Path(args.output) if getattr(args, "output", None) else None

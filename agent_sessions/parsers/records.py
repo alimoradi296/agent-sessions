@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 
-def _content_status(content, text_types, tool_types):
+def _content_status(content, text_types, tool_types, ignored_types=()):
     if isinstance(content, str):
         return 'handled'
     if not isinstance(content, list):
@@ -20,6 +20,8 @@ def _content_status(content, text_types, tool_types):
         if not isinstance(block, dict):
             return 'malformed'
         kind = block.get('type')
+        if kind in ignored_types:
+            continue
         if kind in text_types:
             if not isinstance(block.get('text', ''), str):
                 return 'malformed'
@@ -90,7 +92,9 @@ def record_status(agent, record):
         if agent == 'claude' and record.get('forkedFrom') is not None:
             if not isinstance(record['forkedFrom'], dict):
                 return 'malformed'
-        return _content_status(message.get('content', ''), ('text',), ('tool_use', 'tool_result'))
+        ignored_blocks = ('thinking', 'image', 'document')
+        return _content_status(message.get('content', ''), ('text',), ('tool_use', 'tool_result'),
+                               ignored_blocks)
     if agent == 'cursor':
         return 'handled' if kind == 'turn_ended' else 'unsupported'
     if kind in ('ai-title', 'custom-title'):
@@ -100,7 +104,7 @@ def record_status(agent, record):
             return 'handled' if isinstance(record.get('content', ''), str) else 'malformed'
         return 'ignored'
     if kind in ('attachment', 'mode', 'agent-name', 'progress', 'file-history-snapshot',
-                'queue-operation', 'summary'):
+                'queue-operation', 'summary', 'last-prompt', 'permission-mode'):
         return 'ignored'
     return 'unsupported'
 

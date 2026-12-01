@@ -8,7 +8,8 @@ Event types:
   system          — subtype=away_summary has Claude's state summary
   attachment      — file attachments (skipped)
   custom-title    — user-set title override
-  mode/agent-name — metadata events (skipped)
+  mode/agent-name/last-prompt/permission-mode — metadata events (skipped)
+  thinking/image/document blocks in messages (skipped; text and tools still export)
 
 Messages carry: forkedFrom, gitBranch, cwd, timestamp, uuid, usage
 """

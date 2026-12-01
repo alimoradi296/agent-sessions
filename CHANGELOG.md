@@ -2,6 +2,17 @@
 
 All notable releases of **agent-sessions** (formerly claude-session-exporter).
 
+## [0.4.5] - 2026-12-01
+
+### Fixed
+
+- Claude record coverage: `last-prompt`, `permission-mode`, and thinking/image/document message blocks no longer count as unsupported.
+- Claude `install` uses the same Python launcher pattern as Cursor/Codex and refreshes managed Stop hooks on reinstall.
+
+### Changed
+
+- [docs/hooks.md](docs/hooks.md) Claude install and migration notes.
+
 ## [0.4.4] - 2026-12-01
 
 ### Fixed
@@ -114,6 +125,7 @@ No intentional CLI behavior changes beyond `--version`.
 
 - **v2 / v1:** shell-based Claude-only exporters (retained in Git history).
 
+[0.4.5]: https://github.com/alimoradi296/agent-sessions/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/alimoradi296/agent-sessions/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/alimoradi296/agent-sessions/compare/v0.4.2...v0.4.3
 [0.4.2]: https://github.com/alimoradi296/agent-sessions/compare/v0.4.0...v0.4.2

@@ -14,7 +14,7 @@ from unittest.mock import patch
 
 from agent_sessions.analysis.doctor import Doctor
 from agent_sessions.cli import main
-from agent_sessions.hook_setup import HookSetupError, install_hooks
+from agent_sessions.hook_setup import HookSetupError, install_claude_hooks, install_hooks
 
 ROOT = Path(__file__).resolve().parents[1]
 SID = '55555555-5555-4555-8555-555555555555'
@@ -78,6 +78,22 @@ class HookTests(unittest.TestCase):
         return subprocess.run([sys.executable, '-c', DRIVER, str(self.home), str(script)],
                               input=json.dumps(payload), text=True, capture_output=True,
                               cwd=self.unrelated, env=environment, timeout=20)
+
+    def test_claude_install_uses_python_launcher_and_replaces_legacy_script(self):
+        legacy = self.home / '.claude/scripts/export-session.sh'
+        legacy.parent.mkdir(parents=True)
+        legacy.write_text('#!/bin/sh\npython3 -m agent_sessions hook --agent claude\n')
+        settings = self.home / '.claude/settings.json'
+        settings.write_text(json.dumps({'hooks': {'Stop': [{'hooks': [
+            {'type': 'command', 'command': shlex.join(['bash', str(legacy)]), 'timeout': 15}]}]}}))
+        result = install_claude_hooks(output=self.out)
+        data = json.loads(settings.read_text())
+        command = data['hooks']['Stop'][-1]['hooks'][0]['command']
+        self.assertEqual(shlex.split(command), [sys.executable, result['script_path']])
+        self.assertTrue(Path(result['script_path']).is_file())
+        self.assertIn('agent_sessions', Path(result['script_path']).read_text())
+        # Legacy managed entry removed; unrelated groups would remain (not present here).
+        self.assertEqual(len(data['hooks']['Stop']), 1)
 
     def test_launchers_export_both_payload_formats_outside_checkout(self):
         for agent in ('codex', 'cursor'):

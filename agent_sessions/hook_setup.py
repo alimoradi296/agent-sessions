@@ -41,7 +41,11 @@ def _managed(command: str, agent: str, base: Path) -> bool:
         return False
     # Known historical and current launcher paths, resolved relative to the
     # user hook directory, identify our own entries without basename guesses.
-    known = {base / 'hooks/export-session.sh', base / 'hooks/agent-sessions-export.py'}
+    known = {
+        base / 'hooks/export-session.sh',
+        base / 'hooks/agent-sessions-export.py',
+        base / 'scripts/export-session.sh',
+    }
     program = Path(words[0]).name if words else ''
     script_tokens = words[:1]
     if program in ('sh', 'bash', 'dash', 'zsh') or program.startswith('python'):
@@ -122,6 +126,90 @@ def _merge(config: dict, agent: str, base: Path, command: str) -> dict:
     else:
         hooks.setdefault('stop', []).append(handler)
     return result
+
+
+def _merge_claude_settings(config: dict, base: Path, command: str) -> dict:
+    result = copy.deepcopy(config)
+    hooks = result.setdefault('hooks', {})
+    stop = hooks.get('Stop', [])
+    if not isinstance(stop, list):
+        raise HookSetupError('Expected a Stop hooks list in Claude settings.')
+    kept = []
+    for group in stop:
+        if not isinstance(group, dict):
+            raise HookSetupError('Expected Stop hook group objects.')
+        children = group.get('hooks')
+        if not isinstance(children, list):
+            raise HookSetupError('Expected a list of Claude Stop hook handlers.')
+        remaining = [child for child in children if not (
+            isinstance(child, dict) and isinstance(child.get('command'), str)
+            and _managed(child['command'], 'claude', base))]
+        if remaining:
+            kept.append({**group, 'hooks': remaining})
+    handler = {
+        'type': 'command',
+        'command': command,
+        'timeout': 60,
+        'statusMessage': 'Exporting session transcript...',
+    }
+    kept.append({'hooks': [handler]})
+    hooks['Stop'] = kept
+    return result
+
+
+def install_claude_hooks(output: Path | None = None, dry_run: bool = False) -> dict:
+    if os.name != 'posix':
+        raise HookSetupError('Hook installation currently requires a POSIX shell environment.')
+    agent = 'claude'
+    base = Path.home() / '.claude'
+    config_path = base / 'settings.json'
+    script = base / 'hooks/agent-sessions-export.py'
+    output = (output or (Path.home() / '.agent-sessions/exports')).expanduser().resolve()
+    python = Path(sys.executable).absolute()
+    command = shlex.join([str(python), str(script)])
+    script_text = launcher_text(agent, output)
+
+    def prepare():
+        original = None
+        if config_path.exists():
+            try:
+                original = config_path.read_text(encoding='utf-8')
+                config = json.loads(original)
+            except (OSError, UnicodeError, ValueError) as error:
+                raise HookSetupError('Claude settings are invalid or unreadable.') from error
+        else:
+            config = {}
+        if not isinstance(config, dict):
+            raise HookSetupError('Claude settings must be a JSON object.')
+        merged = _merge_claude_settings(config, base, command)
+        config_text = json.dumps(merged, indent=2, ensure_ascii=False) + '\n'
+        try:
+            previous_script = script.read_text(encoding='utf-8') if script.exists() else None
+        except (OSError, UnicodeError) as error:
+            raise HookSetupError('Existing exporter launcher is unreadable.') from error
+        return original, previous_script, config_text
+
+    backups = []
+    if dry_run:
+        original, previous_script, config_text = prepare()
+    else:
+        script.parent.mkdir(parents=True, exist_ok=True)
+        with directory_lock(base / 'hooks'):
+            original, previous_script, config_text = prepare()
+            changes = {}
+            for path, before, after in ((script, previous_script, script_text),
+                                        (config_path, original, config_text)):
+                if before == after:
+                    continue
+                if before is not None:
+                    backup = path.with_name(f'{path.name}.agent-sessions-backup-{time.time_ns()}')
+                    atomic_write_text(backup, before)
+                    backups.append(str(backup))
+                changes[path] = after
+            atomic_write_many(changes)
+    return dict(agent=agent, config_path=str(config_path), script_path=str(script),
+                output=str(output), command=command, backups=backups, dry_run=dry_run,
+                changed=original != config_text or previous_script != script_text)
 
 
 def install_hooks(agent: str, output: Path | None = None, dry_run: bool = False) -> dict:

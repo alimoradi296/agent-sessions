@@ -1,6 +1,6 @@
 # Roadmap (generation v4)
 
-Package version: **0.4.4** (`agent_sessions._version`). Semver stays on **0.4.x** for generation v4. See [docs/VERSIONING.md](docs/VERSIONING.md).
+Package version: **0.4.5** (`agent_sessions._version`). Semver stays on **0.4.x** for generation v4. See [docs/VERSIONING.md](docs/VERSIONING.md).
 
 ## In scope
 

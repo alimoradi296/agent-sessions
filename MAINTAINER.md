@@ -27,7 +27,14 @@ Default export location: `~/.agent-sessions/exports/` (created by hooks). Keep t
 python3 -m pip install --user -e . --break-system-packages
 agent-sessions install cursor
 agent-sessions install codex
-agent-sessions doctor -d ~/.agent-sessions/exports --agent cursor --skip-sources
+agent-sessions install claude
+agent-sessions doctor -d ~/.agent-sessions/exports --skip-sources
+```
+
+Backfill Claude sessions once after parser updates:
+
+```bash
+agent-sessions reconcile --agent claude
 ```
 
 ## What to work on
