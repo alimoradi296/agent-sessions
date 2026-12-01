@@ -240,6 +240,24 @@ This workflow runs no quoted commands and does not grant authorization to histor
 
 See [the guide](continuity.md) for limits, failure statuses, and the synthetic demonstration.
 
+### Daily recall (Cursor / Codex)
+
+```bash
+agent-sessions brief -d ~/.agent-sessions/exports
+agent-sessions brief --hours 48 --json -d ~/.agent-sessions/exports
+
+cd /path/to/your/repo
+agent-sessions resume --here -d ~/.agent-sessions/exports
+agent-sessions resume --here --paste -d ~/.agent-sessions/exports
+```
+
+`brief` lists sessions active within the last N hours (default 24), with the first user message excerpt and suggested `search` queries.
+It defaults to **cursor** and **codex** only.
+
+`resume --here` matches exports whose recorded `cwd` or Cursor `project_slug` fit the current directory (or `--cwd`).
+Use `--paste` for a short markdown block to drop into a new agent chat.
+Topic handoffs still use `resume <topic-name>` without `--here`.
+
 ### View aggregate stats
 
 ```bash

@@ -2,6 +2,17 @@
 
 All notable releases of **agent-sessions** (formerly claude-session-exporter).
 
+## [0.5.0] - 2026-12-01
+
+### Added
+
+- **`brief`** — sessions active in the last N hours (default 24), Cursor/Codex only, with suggested `search` queries.
+- **`resume --here`** — last N sessions for the current project (`cwd` / slug match), optional `--paste` block for new chats.
+
+### Changed
+
+- README daily workflow and supported surface list.
+
 ## [0.4.5] - 2026-12-01
 
 ### Fixed
@@ -125,6 +136,7 @@ No intentional CLI behavior changes beyond `--version`.
 
 - **v2 / v1:** shell-based Claude-only exporters (retained in Git history).
 
+[0.5.0]: https://github.com/alimoradi296/agent-sessions/compare/v0.4.5...v0.5.0
 [0.4.5]: https://github.com/alimoradi296/agent-sessions/compare/v0.4.4...v0.4.5
 [0.4.4]: https://github.com/alimoradi296/agent-sessions/compare/v0.4.3...v0.4.4
 [0.4.3]: https://github.com/alimoradi296/agent-sessions/compare/v0.4.2...v0.4.3

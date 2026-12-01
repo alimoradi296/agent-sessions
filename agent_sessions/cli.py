@@ -19,6 +19,7 @@ Commands:
   restore      Recover captured file bytes into a new private directory
   family       Build a cited lineage digest from exported parent_id links
   doctor       Inspect sources, exports, indexes, and hooks without changes
+  brief        Summarize recent Cursor/Codex sessions in the archive
   install      Install the Stop hook for an agent
 """
 
@@ -40,6 +41,7 @@ from agent_sessions.analysis.distiller import Distiller, DistilledSession
 from agent_sessions.analysis.context import DEFAULT_MAX_CHARS, build_context
 from agent_sessions.analysis.handoff import build_handoff
 from agent_sessions.analysis.doctor import Doctor, render_doctor
+from agent_sessions.analysis.recall import build_brief, build_here_resume
 from agent_sessions.analysis.linker import build_graph, load_distilled_sessions, query_graph
 from agent_sessions.analysis.obsidian import ObsidianExporter
 from agent_sessions.analysis.report import WeeklyReport, week_start
@@ -763,7 +765,95 @@ def cmd_topic(args: argparse.Namespace) -> None:
                 print(text, end='')
 
 
+def _archive_directory(args: argparse.Namespace) -> Path:
+    if getattr(args, "directory", None):
+        return Path(args.directory).expanduser()
+    return Path.home() / ".agent-sessions" / "exports"
+
+
+def render_brief(report: dict) -> None:
+    print(f"Brief: {report['session_count']} session(s) in the last {report['since_hours']}h")
+    cache = report.get("search_cache") or {}
+    if cache.get("status") == "stale":
+        print(f"Note: {cache.get('hint', 'Search cache may be stale.')}")
+    elif cache.get("status") == "missing_cache" and report["session_count"]:
+        print(f"Tip: {cache.get('hint', 'Build search cache with agent-sessions index.')}")
+    print()
+    for row in report.get("sessions") or []:
+        when = row.get("when", "")[:16].replace("T", " ")
+        print(f"  [{row.get('agent')}] {when}  {row.get('title')}")
+        print(f"           {row.get('id')}")
+        if row.get("excerpt"):
+            print(f"           → {row['excerpt']}")
+    queries = report.get("suggested_search_queries") or []
+    if queries:
+        print()
+        print("Try search:")
+        for query in queries:
+            print(f'  agent-sessions search "{query}" -d {report["directory"]}')
+
+
+def render_here(report: dict) -> None:
+    print(f"Project: {report['cwd']}")
+    print(f"Matches: {report['match_count']} exported session(s)")
+    if report.get("project_selectors"):
+        print(f"Selectors: {', '.join(report['project_selectors'][:4])}")
+    print()
+    if not report.get("sessions"):
+        print("No matching sessions in this archive. Run reconcile after working in this repo.")
+        return
+    for row in report["sessions"]:
+        when = (row.get("when") or "unknown")[:16].replace("T", " ")
+        print(f"  [{row.get('agent')}] {when}  {row.get('title')}")
+        print(f"           {row.get('id')}")
+        if row.get("excerpt"):
+            print(f"           → {row['excerpt']}")
+    print()
+    print("Open transcript:")
+    for row in report["sessions"]:
+        print(f"  less {report['directory']}/{row['id']}.md")
+
+
+def cmd_brief(args: argparse.Namespace) -> None:
+    directory = _archive_directory(args)
+    if not (directory / "sessions.json").is_file():
+        print("No sessions.json found. Run hooks or reconcile first.", file=sys.stderr)
+        sys.exit(1)
+    report = build_brief(
+        directory,
+        since_hours=float(args.hours),
+        agents=getattr(args, "agents", None),
+        limit=args.limit,
+    )
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return
+    render_brief(report)
+
+
 def cmd_resume(args: argparse.Namespace) -> None:
+    if getattr(args, "here", False):
+        directory = _archive_directory(args)
+        if not (directory / "sessions.json").is_file():
+            print("No sessions.json found. Run hooks or reconcile first.", file=sys.stderr)
+            sys.exit(1)
+        cwd = Path(args.cwd).expanduser() if getattr(args, "cwd", None) else Path.cwd()
+        report = build_here_resume(
+            directory,
+            cwd,
+            agents=getattr(args, "agents", None),
+            last=args.last,
+        )
+        if args.json:
+            print(json.dumps(report, indent=2, ensure_ascii=False))
+        elif getattr(args, "paste", False):
+            print(report["paste_block"], end="")
+        else:
+            render_here(report)
+        return
+    if not getattr(args, "name", None):
+        print("resume requires a topic name, or use --here for project recall.", file=sys.stderr)
+        sys.exit(2)
     report, text = resume_topic(_workspace_directory(args), args.name)
     if args.json:
         print(json.dumps(report, indent=2, ensure_ascii=False))
@@ -969,7 +1059,7 @@ def main() -> None:
         parser.error("--until must be after --since")
 
     commands = {
-        "init": cmd_init, "topic": cmd_topic, "resume": cmd_resume,
+        "init": cmd_init, "topic": cmd_topic, "resume": cmd_resume, "brief": cmd_brief,
         "skill": lambda args: print(continuation_skill(), end=''),
         "hook": cmd_hook, "export": cmd_export, "bulk": cmd_bulk,
         "search": cmd_search, "index": cmd_index, "stats": cmd_stats, "distill": cmd_distill,

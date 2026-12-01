@@ -15,9 +15,9 @@
   <a href="docs/privacy.md"><img src="https://img.shields.io/badge/privacy-local--first-c4b59a" alt="Local-first privacy" /></a>
 </p>
 
-Formerly `claude-session-exporter`. Package version **0.4.5** — generation v4 on semver **0.4.x** only (`agent_sessions._version`).
+Formerly `claude-session-exporter`. Package version **0.5.0** — generation v4 archive + **0.5.x recall** (`agent_sessions._version`).
 
-**Stability:** `export`, `bulk`, `install`, `hook`, `search`, `index`, `stats`, `doctor`, and `reconcile` are the supported archive surface. `family`, `topic`, `handoff`, `restore`, `distill`, and related commands are optional/experimental for local workflows.
+**Stability:** `export`, `bulk`, `install`, `hook`, `search`, `index`, `stats`, `doctor`, `reconcile`, **`brief`**, and **`resume --here`** are the supported archive surface. `family`, `topic`, `handoff`, `restore`, `distill`, and related commands are optional/experimental for local workflows.
 
 This is a **solo-developer utility**, not a hosted product. Transcripts stay on your machine. Never commit real exports.
 
@@ -26,7 +26,7 @@ This is a **solo-developer utility**, not a hosted product. Transcripts stay on 
 | Layer | Commands | Purpose |
 |--------|-----------|---------|
 | **Archive** | `install`, `export`, `bulk`, `reconcile`, `doctor` | Auto-export on session end; keep indexes consistent |
-| **Recall** | `search`, `index`, `stats` | Grep-scale search over your private archive |
+| **Recall** | `brief`, `resume --here`, `search`, `index`, `stats` | Daily summary and per-project context without session IDs |
 | **Continuation** | `family`, `topic`, `resume`, `handoff` | Fork/spawn digests and cited handoffs (optional) |
 | **Recovery** | `restore` | Rebuild captured file bodies from tool evidence (optional) |
 | **Extras** | `distill`, `link`, `report`, `to-obsidian`, `context` | Local knowledge extraction; no cloud |
@@ -43,8 +43,10 @@ python -m pip install -e .
 export AS_EXPORTS="$HOME/.agent-sessions/exports"
 
 agent-sessions install cursor    # and/or: install codex | install claude
-agent-sessions doctor -d "$AS_EXPORTS"
+agent-sessions doctor -d "$AS_EXPORTS" --skip-sources
 agent-sessions reconcile -o "$AS_EXPORTS"
+agent-sessions brief -d "$AS_EXPORTS"
+agent-sessions resume --here -d "$AS_EXPORTS"
 agent-sessions search "your query" -d "$AS_EXPORTS"
 ```
 

@@ -113,12 +113,40 @@ def build_parser() -> argparse.ArgumentParser:
                 command.add_argument("--candidate", required=True)
                 command.add_argument("--note", required=True)
 
-    p_resume = sub.add_parser("resume", help="Rebuild a saved topic's handoff and report readiness")
-    p_resume.add_argument("name")
-    p_resume.add_argument("--workspace")
+    p_resume = sub.add_parser(
+        "resume",
+        help="Recall recent project sessions (--here) or rebuild a saved topic handoff",
+    )
+    p_resume.add_argument("name", nargs="?", help="Saved topic name (omit with --here)")
+    p_resume.add_argument("--here", action="store_true", help="Show recent Cursor/Codex sessions for this project directory")
+    p_resume.add_argument("--last", type=positive_int, default=3, help="With --here, how many sessions to include (default: 3)")
+    p_resume.add_argument("--cwd", help="Project directory for --here (default: current working directory)")
+    p_resume.add_argument("-d", "--directory", help="Export archive (default: ~/.agent-sessions/exports)")
+    p_resume.add_argument("--workspace", help="Private workspace for topic resume")
+    p_resume.add_argument("--paste", action="store_true", help="With --here, print a paste-ready context block on stdout")
+    p_resume.add_argument(
+        "--agent",
+        dest="agents",
+        action="append",
+        choices=("cursor", "codex"),
+        help="With --here, filter agents (repeatable; default: cursor and codex)",
+    )
     resume_format = p_resume.add_mutually_exclusive_group()
     resume_format.add_argument("--json", action="store_true")
     resume_format.add_argument("--print", dest="print_context", action="store_true", help="Print handoff text only when all readiness gates pass")
+
+    p_brief = sub.add_parser("brief", help="Summarize recent Cursor/Codex sessions in the export archive")
+    p_brief.add_argument("-d", "--directory", help="Export archive (default: ~/.agent-sessions/exports)")
+    p_brief.add_argument("--hours", type=positive_int, default=24, help="Include sessions active within this many hours (default: 24)")
+    p_brief.add_argument("--limit", type=positive_int, default=20, help="Maximum sessions listed (default: 20)")
+    p_brief.add_argument(
+        "--agent",
+        dest="agents",
+        action="append",
+        choices=("cursor", "codex"),
+        help="Filter agents (repeatable; default: cursor and codex)",
+    )
+    p_brief.add_argument("--json", action="store_true")
 
     # hook (stdin-driven, used by Stop hooks)
     p_hook = sub.add_parser("hook", help="Hook entry point (reads JSON from stdin)")

@@ -1,6 +1,6 @@
 # Roadmap (generation v4)
 
-Package version: **0.4.5** (`agent_sessions._version`). Semver stays on **0.4.x** for generation v4. See [docs/VERSIONING.md](docs/VERSIONING.md).
+Package version: **0.5.0** (`agent_sessions._version`). Semver stays on **0.4.x** for generation v4. See [docs/VERSIONING.md](docs/VERSIONING.md).
 
 ## In scope
 
@@ -9,6 +9,7 @@ Package version: **0.4.5** (`agent_sessions._version`). Semver stays on **0.4.x*
 - **Reconcile** — backfill and refresh from native sources; Codex multi-file merge; Cursor duplicate-ID resolution
 - **Doctor** — read-only archive and hook diagnostics; `--skip-sources` for large archives
 - **Search** — index cache, FTS, evidence view
+- **Recall** — `brief`, `resume --here` for Cursor/Codex habit loops
 - **Safety** — `scripts/check_public_surface.py` before push; no private paths in git
 
 ## Optional (use when needed)
