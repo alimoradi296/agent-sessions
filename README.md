@@ -15,7 +15,7 @@
   <a href="docs/privacy.md"><img src="https://img.shields.io/badge/privacy-local--first-c4b59a" alt="Local-first privacy" /></a>
 </p>
 
-Formerly `claude-session-exporter`. Package version **4.0.0** — generation v4 (`agent_sessions._version`).
+Formerly `claude-session-exporter`. Package version **0.4.2** — generation v4 on semver **0.4.x** (`agent_sessions._version`), not 4.0.0.
 
 **Stability:** `export`, `bulk`, `install`, `hook`, `search`, `index`, `stats`, `doctor`, and `reconcile` are the supported archive surface. `family`, `topic`, `handoff`, `restore`, `distill`, and related commands are optional/experimental for local workflows.
 
@@ -42,7 +42,7 @@ python -m pip install -e .
 # Private export directory — keep outside any git repo you push
 export AS_EXPORTS="$HOME/.agent-sessions/exports"
 
-agent-sessions install claude    # and/or: install codex | install cursor
+agent-sessions install cursor    # and/or: install codex | install claude
 agent-sessions doctor -d "$AS_EXPORTS"
 agent-sessions reconcile -o "$AS_EXPORTS"
 agent-sessions search "your query" -d "$AS_EXPORTS"

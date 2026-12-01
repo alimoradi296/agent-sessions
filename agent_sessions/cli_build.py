@@ -403,11 +403,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_doctor.add_argument("--agent", choices=list(PARSERS), help="Inspect source and hook configuration for this agent")
     p_doctor.add_argument("--project-dir", help="Also inspect this project's .cursor/hooks.json")
     p_doctor.add_argument("--json", action="store_true", help="Print a JSON diagnostic report")
+    p_doctor.add_argument(
+        "--skip-sources",
+        action="store_true",
+        help="Skip slow native transcript scan; check export indexes and hook configuration only",
+    )
 
     # install
     p_install = sub.add_parser("install", help="Install the Stop hook for an agent")
     p_install.add_argument("agent", choices=["claude", "codex", "cursor"])
-    p_install.add_argument("-o", "--output", help="Private export directory for Codex/Cursor hooks")
+    p_install.add_argument("-o", "--output", help="Private export directory (default: ~/.agent-sessions/exports)")
     p_install.add_argument("--dry-run", action="store_true", help="Inspect Codex/Cursor setup without writes")
 
     p_restore = sub.add_parser("restore", help="Recover captured additions and exact-base updates into a new private directory")

@@ -22,12 +22,11 @@ class HookSetupError(StorageError):
 
 
 def launcher_text(agent: str, output: Path) -> str:
-    package_root = Path(__file__).resolve().parents[1]
     arguments = ['agent-sessions', 'hook', '--agent', agent, '--output', str(output)]
     return (
-        '# Managed by agent-sessions. Reinstall after moving the Python environment or package.\n'
+        '# Managed by agent-sessions. Requires agent_sessions importable from this Python '
+        '(pip install -e ., pipx, or same interpreter as install).\n'
         'import sys\n'
-        f'sys.path.insert(0, {str(package_root)!r})\n'
         'from agent_sessions.cli import main\n'
         'if __name__ == "__main__":\n'
         f'    sys.argv = {arguments!r} + sys.argv[1:]\n'

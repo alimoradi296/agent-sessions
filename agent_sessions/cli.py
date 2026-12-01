@@ -28,6 +28,7 @@ import argparse
 import contextlib
 import io
 import json
+import shlex
 import sys
 from pathlib import Path
 from typing import Optional
@@ -877,7 +878,12 @@ def cmd_doctor(args: argparse.Namespace) -> None:
     directory = Path(args.directory).expanduser() if args.directory else Path.home() / ".agent-sessions" / "exports"
     agents = [args.agent] if args.agent else None
     project = Path(args.project_dir).expanduser() if args.project_dir else None
-    report = Doctor(directory, agents=agents, project_dir=project).run()
+    report = Doctor(
+        directory,
+        agents=agents,
+        project_dir=project,
+        skip_source_scan=getattr(args, "skip_sources", False),
+    ).run()
     print(json.dumps(report, indent=2) if args.json else render_doctor(report))
     if report["exit_code"]:
         sys.exit(report["exit_code"])
@@ -911,22 +917,30 @@ def cmd_restore(args: argparse.Namespace) -> None:
 
 # ── Install command ─────────────────────────────────────────────────────────
 
-CLAUDE_HOOK_SCRIPT = """\
-#!/usr/bin/env bash
-set -euo pipefail
-cat | python3 -m agent_sessions hook
-"""
+def _claude_hook_script(output: Path) -> str:
+    python = shlex.quote(str(Path(sys.executable).resolve()))
+    out = shlex.quote(str(output.expanduser().resolve()))
+    return (
+        "#!/usr/bin/env bash\n"
+        "# Managed by agent-sessions. Same private export directory as Cursor/Codex.\n"
+        "set -euo pipefail\n"
+        f"cat | {python} -m agent_sessions hook --agent claude --output {out}\n"
+    )
+
 
 def cmd_install(args: argparse.Namespace) -> None:
     agent = args.agent
+    default_out = Path.home() / ".agent-sessions" / "exports"
 
     if agent == "claude":
-        if getattr(args, "dry_run", False) or getattr(args, "output", None):
-            raise StorageError("These install options currently apply to Codex and Cursor only.")
+        if getattr(args, "dry_run", False):
+            raise StorageError("Dry-run currently applies to Codex and Cursor only.")
+        output = Path(args.output).expanduser().resolve() if getattr(args, "output", None) else default_out
         scripts_dir = Path.home() / ".claude" / "scripts"
         scripts_dir.mkdir(parents=True, exist_ok=True)
         hook_path = scripts_dir / "export-session.sh"
-        hook_path.write_text(CLAUDE_HOOK_SCRIPT)
+        hook_text = _claude_hook_script(output)
+        hook_path.write_text(hook_text)
         hook_path.chmod(0o755)
 
         settings_path = Path.home() / ".claude" / "settings.json"

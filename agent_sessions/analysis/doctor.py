@@ -17,11 +17,12 @@ UNREADABLE = object()
 
 class Doctor:
     def __init__(self, directory: Path, agents: list[str] | None = None,
-                 project_dir: Path | None = None):
+                 project_dir: Path | None = None, *, skip_source_scan: bool = False):
         self.directory = directory
         self.agents = agents if agents is not None else list(PARSERS)
         self.explicit_agents = agents is not None
         self.project_dir = project_dir
+        self.skip_source_scan = skip_source_scan
         self.findings: list[dict] = []
         self.counts: Counter = Counter()
 
@@ -37,8 +38,12 @@ class Doctor:
         if not self.index_readable:
             self.add('info', 'export_comparison_skipped', 'Source comparisons require a readable JSON index.')
         by_key = {(row['agent'], row['id']): row for row in rows}
+        if self.skip_source_scan:
+            self.add('info', 'source_scan_skipped',
+                     'Source transcript scan skipped; export index and hooks were inspected only.')
         for agent in self.agents:
-            self.check_sources(agent, by_key)
+            if not self.skip_source_scan:
+                self.check_sources(agent, by_key)
             self.check_hooks(agent)
         self.add('info', 'hook_runtime_unverified',
                  'Hook execution is unverified. Configuration inspection does not run hooks.')

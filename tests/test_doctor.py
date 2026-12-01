@@ -62,6 +62,11 @@ class DoctorTests(unittest.TestCase):
                 hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None)
                 for p in self.home.rglob('*')}
 
+    def test_skip_sources_skips_native_scan(self):
+        report = Doctor(self.out, agents=['codex'], skip_source_scan=True).run()
+        self.assertIn('source_scan_skipped', self.codes(report))
+        self.assertEqual(report['counts'].get('source_sessions', 0), 0)
+
     def test_consistent_archive_passes_without_writes_or_hook_execution(self):
         sentinel = self.home / 'must-not-exist'
         script = self.home / 'hook example.sh'

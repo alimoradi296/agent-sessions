@@ -1,6 +1,6 @@
 # Roadmap
 
-Package version: **4.0.0** (`agent_sessions._version`). Generation v4 — local multi-agent export archive.
+Package version: **0.4.2** (`agent_sessions._version`). Generation v4 — semver **0.4.x** only.
 
 ## Priorities
 

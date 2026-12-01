@@ -1,0 +1,38 @@
+# Hooks setup
+
+Automatic exports write to **`~/.agent-sessions/exports/`** (override with `-o` on install).
+
+## Install (recommended)
+
+From a venv or after `pip install -e .`:
+
+```bash
+agent-sessions install cursor
+agent-sessions install codex
+# optional if you use Claude Code:
+agent-sessions install claude
+```
+
+Launchers import `agent_sessions` from the **same Python** that ran `install`. They do not depend on a git checkout path.
+
+## After moving Python or the package
+
+Re-run the same `install` commands. Codex may require `/hooks` review after config changes.
+
+## Verify
+
+```bash
+agent-sessions doctor -d ~/.agent-sessions/exports --agent cursor --skip-sources
+```
+
+`--skip-sources` skips scanning every native JSONL file (fast on large archives). Omit it for a full source-vs-export audit.
+
+## Claude migration
+
+Older setups used a custom `~/.claude/scripts/export-session.sh`. `install claude` replaces that script with:
+
+```bash
+cat | <your-python> -m agent_sessions hook --agent claude --output ~/.agent-sessions/exports
+```
+
+You can ignore Claude if you do not use it; Cursor/Codex hooks are independent.

@@ -2,12 +2,26 @@
 
 All notable releases of **agent-sessions** (formerly claude-session-exporter).
 
-## [4.0.0] - 2026-12-01
+## [0.4.2] - 2026-12-01
 
-### Version 4 release
+### Changed
 
-- Semver **4.0.0** matches **generation v4** (same supported CLI as 0.4.0).
-- Version remains single-sourced in `agent_sessions/_version.py`.
+- Cursor/Codex hook launchers no longer embed a git checkout path; require importable `agent_sessions`.
+- Claude `install` writes `python -m agent_sessions hook --agent claude` with explicit export directory.
+- `doctor --skip-sources` for fast index/hook checks on large archives.
+- [docs/hooks.md](docs/hooks.md) install and migration notes.
+
+### Versioning
+
+- **Generation v4** stays on semver **0.4.x**. Git tags `4.0.0` / `4.0.1` were a mistake; do not use. See [docs/VERSIONING.md](docs/VERSIONING.md).
+
+## [4.0.1] - 2026-12-01 (withdrawn tag)
+
+Superseded by **0.4.2**. Same hook/doctor changes; wrong semver major.
+
+## [4.0.0] - 2026-12-01 (withdrawn tag)
+
+Superseded by **0.4.0** / **0.4.2**. “Generation v4” is **0.4.x**, not semver 4.0.
 
 ## [0.4.0] - 2026-12-01
 
@@ -77,6 +91,7 @@ No intentional CLI behavior changes beyond `--version`.
 
 - **v2 / v1:** shell-based Claude-only exporters (retained in Git history).
 
+[0.4.2]: https://github.com/alimoradi296/agent-sessions/compare/v0.4.0...v0.4.2
 [0.4.0]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.5...v0.4.0
 [0.3.5]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/alimoradi296/agent-sessions/compare/v0.3.3...v0.3.4

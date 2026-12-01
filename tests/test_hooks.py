@@ -74,7 +74,7 @@ class HookTests(unittest.TestCase):
 
     def run_hook(self, script, payload):
         environment = dict(os.environ)
-        environment.pop('PYTHONPATH', None)
+        environment['PYTHONPATH'] = str(ROOT)
         return subprocess.run([sys.executable, '-c', DRIVER, str(self.home), str(script)],
                               input=json.dumps(payload), text=True, capture_output=True,
                               cwd=self.unrelated, env=environment, timeout=20)
